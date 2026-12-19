@@ -1,6 +1,11 @@
 
+"use client";
+
 import React from "react";
+import { motion } from "motion/react";
+import { TextAnimate } from "@/components/ui/text-animate";
 import Images from "../../public/images/exports";
+
 const services = [
   {
     title: "Roof Repairs",
@@ -51,7 +56,9 @@ const Services = () => {
       {/* Section Heading */}
       <div className="mb-4 flex items-center gap-5">
         <h2 className="shrink-0 text-3xl font-extrabold text-[#0d2e4f] max-sm:text-2xl">
-          Our Roofing Services
+          <TextAnimate animation="slideLeft" by="character">
+            Our Roofing Services
+          </TextAnimate>
         </h2>
 
         <div className="h-[2px] flex-1 bg-secondary" />
@@ -59,7 +66,6 @@ const Services = () => {
 
       {/* Services Grid */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-
         {services.map((service) => (
           <div
             key={service.title}
@@ -67,7 +73,6 @@ const Services = () => {
           >
             {/* Text */}
             <div className="flex min-w-0 flex-1 flex-col justify-between p-3">
-
               <h3 className="text-base font-extrabold leading-tight text-primary">
                 {service.title}
               </h3>
@@ -75,22 +80,21 @@ const Services = () => {
               <p className="text-sm leading-snug text-gray-700">
                 {service.description}
               </p>
-
             </div>
 
             {/* Image */}
-            <div className="w-[34%] shrink-0">
-              <img
+            <div className="w-[34%] shrink-0 overflow-hidden">
+              <motion.img
                 src={service.image}
                 alt={service.title}
                 loading="lazy"
+                whileHover={{ scale: 1.08 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
                 className="h-full w-full object-cover"
               />
             </div>
-
           </div>
         ))}
-
       </div>
     </section>
   );

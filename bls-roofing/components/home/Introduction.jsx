@@ -1,5 +1,5 @@
-
 import React from "react";
+import { TextAnimate } from "@/components/ui/text-animate";
 
 const Introduction = () => {
   return (
@@ -8,7 +8,9 @@ const Introduction = () => {
       {/* Heading */}
       <div className="w-[35%] shrink-0 max-md:w-full">
         <h2 className="text-3xl font-extrabold leading-tight text-[#0d2e4f] max-lg:text-2xl max-sm:text-xl">
-          Welcome to BLS Roofing Specialist Ltd
+          <TextAnimate animation="slideLeft" by="character">
+            Welcome to BLS Roofing Specialist Ltd
+          </TextAnimate>
         </h2>
       </div>
 

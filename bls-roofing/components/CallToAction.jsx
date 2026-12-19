@@ -1,5 +1,8 @@
 
+"use client";
+
 import Link from "next/link";
+import { TextAnimate } from "@/components/ui/text-animate";
 
 export default function CallToAction() {
   return (
@@ -10,15 +13,19 @@ export default function CallToAction() {
         {/* Text */}
         <div className="flex flex-col gap-1">
           <h2 className="text-3xl font-extrabold text-white max-lg:text-2xl max-sm:text-xl">
-            Need a roofing specialist?
+            <TextAnimate animation="slideLeft" by="character">
+              Need a roofing specialist?
+            </TextAnimate>
           </h2>
 
           <p className="text-base text-gray-200 max-sm:text-sm">
-            Contact our team for a free, no-obligation quotation.
+            <TextAnimate animation="slideLeft" by="character">
+              Contact our team for a free, no-obligation quotation.
+            </TextAnimate>
           </p>
         </div>
 
-        {/* Button */}
+        {/* Button - No Animation */}
         <Link
           href="/contact"
           className="shrink-0 rounded-full bg-secondary px-6 py-3 font-bold text-primary hover:underline max-sm:w-full max-sm:text-center"

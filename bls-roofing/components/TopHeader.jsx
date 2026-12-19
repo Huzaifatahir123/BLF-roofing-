@@ -1,14 +1,23 @@
+
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
+
+import {
+  headerContainerVariants,
+  headerItemVariants,
+  mobileMenuVariants,
+  mobileLinksContainerVariants,
+  mobileLinkVariants,
+} from "./animations/variants";
 
 const DEFAULT_PHONES = [
   { label: "07555 624 377", href: "tel:07555624377" },
   { label: "01507 235 155", href: "tel:01507235155" },
 ];
 
-// Edit your navigation links here
 const DEFAULT_LINKS = [
   { title: "Home", href: "/" },
   { title: "About Us", href: "/about" },
@@ -56,13 +65,17 @@ export default function Header({
 
   return (
     <header className="w-full bg-white">
-      {/* MOBILE HEADER - Below 640px */}
+
+      {/* MOBILE HEADER */}
       <div className="flex items-center justify-between px-4 py-3 sm:hidden">
-        {/* Mobile Logo */}
-        <a
+
+        <motion.a
           href={homeHref}
           aria-label="BLS Roofing Specialist Ltd home"
           className="flex items-center gap-3"
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
         >
           {logoSrc ? (
             <img src={logoSrc} alt={logoAlt} className="h-16 w-auto" />
@@ -84,65 +97,86 @@ export default function Header({
               </div>
             </>
           )}
-        </a>
+        </motion.a>
 
-        {/* Menu Toggle */}
-        <button
+        {/* MENU BUTTON */}
+        <motion.button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-secondary"
+          whileTap={{ scale: 0.94 }}
+          transition={{ duration: 0.2 }}
         >
-          <Menu
-            size={28}
-            className={`absolute transition-all duration-300 ease-in-out ${
-              menuOpen
-                ? "rotate-90 scale-0 opacity-0"
-                : "rotate-0 scale-100 opacity-100"
-            }`}
-          />
-
-          <X
-            size={28}
-            className={`absolute transition-all duration-300 ease-in-out ${
-              menuOpen
-                ? "rotate-0 scale-100 opacity-100"
-                : "-rotate-90 scale-0 opacity-0"
-            }`}
-          />
-        </button>
-      </div>
-
-      <div
-        className={`grid bg-primary transition-[grid-template-rows] duration-300 ease-in-out sm:hidden ${
-          menuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
-      >
-        <div className="min-h-0 overflow-hidden">
-          <nav
-            className={`flex flex-col px-4 transition-opacity duration-300 ${
-              menuOpen ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            {menuLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="border-b border-white/10 px-3 py-3 font-semibold text-white transition-colors duration-200 hover:bg-secondary hover:text-primary"
+          <AnimatePresence mode="wait" initial={false}>
+            {menuOpen ? (
+              <motion.span
+                key="close"
+                initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                transition={{ duration: 0.2 }}
+                className="absolute"
               >
-                {link.title}
-              </a>
-            ))}
-          </nav>
-        </div>
+                <X size={28} />
+              </motion.span>
+            ) : (
+              <motion.span
+                key="menu"
+                initial={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                transition={{ duration: 0.2 }}
+                className="absolute"
+              >
+                <Menu size={28} />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
       </div>
 
-      {/* EXISTING DESKTOP HEADER - 640px and above */}
-      <div className="hidden w-full flex-col items-center gap-5 px-4 py-4 sm:flex sm:flex-row sm:px-6 lg:items-center lg:gap-12 lg:px-8">
-        {/* Logo */}
-        <a
+      {/* MOBILE DROPDOWN */}
+      <motion.div
+        variants={mobileMenuVariants}
+        initial="closed"
+        animate={menuOpen ? "open" : "closed"}
+        className="overflow-hidden bg-primary sm:hidden"
+        style={{ pointerEvents: menuOpen ? "auto" : "none" }}
+        aria-hidden={!menuOpen}
+      >
+        <motion.nav
+          variants={mobileLinksContainerVariants}
+          initial="closed"
+          animate={menuOpen ? "open" : "closed"}
+          className="flex flex-col px-4"
+        >
+          {menuLinks.map((link) => (
+            <motion.a
+              key={link.href}
+              href={link.href}
+              variants={mobileLinkVariants}
+              onClick={() => setMenuOpen(false)}
+              tabIndex={menuOpen ? 0 : -1}
+              className="border-b border-white/10 px-3 py-3 font-semibold text-white transition-colors duration-200 hover:bg-secondary hover:text-primary"
+            >
+              {link.title}
+            </motion.a>
+          ))}
+        </motion.nav>
+      </motion.div>
+
+      {/* DESKTOP HEADER */}
+      <motion.div
+        variants={headerContainerVariants}
+        initial="hidden"
+        animate="visible"
+        className="hidden w-full flex-col items-center gap-5 px-4 py-4 sm:flex sm:flex-row sm:px-6 lg:items-center lg:gap-12 lg:px-8"
+      >
+        {/* LOGO */}
+        <motion.a
+          variants={headerItemVariants}
           href={homeHref}
           aria-label="BLS Roofing Specialist Ltd home"
           className="flex shrink-0 items-center gap-8"
@@ -156,11 +190,13 @@ export default function Header({
           ) : (
             <LogoFallback />
           )}
-        </a>
+        </motion.a>
 
-        {/* Phones + Location */}
-        <div className="flex w-full items-center justify-center gap-4 sm:w-auto lg:gap-12">
-          {/* Phone Numbers */}
+        {/* PHONES + LOCATION */}
+        <motion.div
+          variants={headerItemVariants}
+          className="flex w-full items-center justify-center gap-4 sm:w-auto lg:gap-12"
+        >
           <div className="flex flex-col justify-center gap-1 border-l-2 border-secondary pl-4">
             {phones.map((phone) => (
               <a
@@ -173,7 +209,6 @@ export default function Header({
             ))}
           </div>
 
-          {/* Location */}
           <div className="flex flex-col justify-center border-l-2 border-secondary pl-4">
             <span className="font-bold leading-snug text-primary sm:text-2xl">
               {location}
@@ -187,8 +222,8 @@ export default function Header({
               {emergency}
             </span>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </header>
   );
 }

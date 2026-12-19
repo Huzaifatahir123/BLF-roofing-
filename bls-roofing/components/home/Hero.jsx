@@ -1,4 +1,8 @@
+
+"use client";
+
 import React from "react";
+import { TextAnimate } from "@/components/ui/text-animate";
 import Images from "../../public/images/exports.js";
 
 const Hero = () => {
@@ -7,25 +11,39 @@ const Hero = () => {
       {/* Hero Content */}
       <div className="flex h-full w-1/2 flex-col items-center justify-center gap-4 bg-primary px-3 py-6 sm:px-6 lg:px-8 xl:px-10 max-md:w-full">
         <div className="flex flex-col gap-2 self-start">
-          <h1 className="text-4xl font-bold text-white md:text-5xl ">
-            Trusted Roofing
+          <h1 className="text-4xl font-bold text-white md:text-5xl">
+            <TextAnimate animation="slideLeft" by="character">
+              Trusted Roofing
+            </TextAnimate>
           </h1>
 
-          <h1 className="text-4xl sm:text-3xl font-bold text-white md:text-5xl">
-            Specialists Across
+          <h1 className="text-4xl font-bold text-white md:text-5xl">
+            <TextAnimate animation="slideLeft" by="character">
+              Specialists Across
+            </TextAnimate>
           </h1>
 
           <h1 className="text-4xl font-bold text-secondary md:text-5xl">
-            Lincolnshire
+            <TextAnimate animation="slideLeft" by="character">
+              Lincolnshire
+            </TextAnimate>
           </h1>
         </div>
 
-        <p className="self-start text-md italic font-normal text-white">
-          All aspects of roofing undertaken
-        </p>
+        <div className="self-start">
+          <p className="text-md italic font-normal text-white">
+            <TextAnimate animation="slideLeft" by="character">
+              All aspects of roofing undertaken
+            </TextAnimate>
+          </p>
+        </div>
 
+        {/* Buttons - No Animation */}
         <div className="flex flex-wrap gap-2 self-start max-sm:w-full">
-          <a href="/contact" className="rounded-full bg-secondary text-[#0d2e4f] font-bold max-sm:text-sm max-[500px]:p-2 px-4 py-2 content-center ">
+          <a
+            href="/contact"
+            className="rounded-full bg-secondary text-[#0d2e4f] font-bold max-sm:text-sm max-[500px]:p-2 px-4 py-2 content-center"
+          >
             Request a free Quote
           </a>
 
@@ -43,7 +61,7 @@ const Hero = () => {
         style={{
           backgroundImage: `url("${Images.heroImage.src}")`,
         }}
-        className="relative flex h-auto  w-1/2 bg-cover bg-center max-md:min-h-[300px] max-md:w-full max-sm:min-h-[250px]"
+        className="relative flex h-auto w-1/2 bg-cover bg-center max-md:min-h-[300px] max-md:w-full max-sm:min-h-[250px]"
       >
         {/* Experience Badge */}
         <div className="absolute bottom-5 right-5 flex h-34 w-34 shrink-0 flex-col items-center justify-center rounded-full border-[5px] border-secondary bg-primary text-center text-white sm:h-36 sm:w-36">
