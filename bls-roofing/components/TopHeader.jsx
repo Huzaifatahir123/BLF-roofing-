@@ -110,30 +110,28 @@ export default function Header({
           transition={{ duration: 0.2 }}
         >
           <AnimatePresence mode="wait" initial={false}>
-            {menuOpen ? (
-              <motion.span
-                key="close"
-                initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
-                transition={{ duration: 0.2 }}
-                className="absolute"
-              >
-                <X size={28} />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="menu"
-                initial={{ opacity: 0, rotate: 90, scale: 0.7 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: -90, scale: 0.7 }}
-                transition={{ duration: 0.2 }}
-                className="absolute"
-              >
-                <Menu size={28} />
-              </motion.span>
-            )}
-          </AnimatePresence>
+  {menuOpen ? (
+    <motion.div
+      key="close"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.15 }}
+    >
+      <X size={24} />
+    </motion.div>
+  ) : (
+    <motion.div
+      key="menu"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.15 }}
+    >
+      <Menu size={24} />
+    </motion.div>
+  )}
+</AnimatePresence>
         </motion.button>
       </div>
 

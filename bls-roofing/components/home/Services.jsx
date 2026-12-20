@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -6,6 +5,8 @@ import { motion } from "motion/react";
 import { TextAnimate } from "@/components/ui/text-animate";
 import Images from "../../public/images/exports";
 import ProgressiveImage from "../ui/ProgressiveImage";
+import { staggerItemVariants ,staggerContainerVariants } from "../animations/variants";
+
 const services = [
   {
     title: "Roof Repairs",
@@ -52,7 +53,6 @@ const services = [
 const Services = () => {
   return (
     <section className="w-full bg-white px-5 py-6 sm:px-8 lg:px-12">
-
       {/* Section Heading */}
       <div className="mb-4 flex items-center gap-5">
         <h2 className="shrink-0 text-3xl font-extrabold text-[#0d2e4f] max-sm:text-2xl">
@@ -65,9 +65,19 @@ const Services = () => {
       </div>
 
       {/* Services Grid */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <motion.div
+        variants={staggerContainerVariants}
+        initial="hidden"
+        animate="visible"
+          whileInView="visible"
+  viewport={{ once: true, amount: 0.5 }}
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {services.map((service) => (
-          <div
+          <motion.div
+
+            variants={staggerItemVariants}
+
             key={service.title}
             className="flex h-28 overflow-hidden rounded-xl border border-gray-300 bg-white sm:h-32"
           >
@@ -84,20 +94,18 @@ const Services = () => {
 
             {/* Image */}
             <div className="w-[34%]  shrink-0 overflow-hidden">
-
               <ProgressiveImage
                 src={service.image}
                 alt={service.title}
                 loading="lazy"
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                
                 className="h-full w-full object-cover"
-              /> 
+              />
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 };
