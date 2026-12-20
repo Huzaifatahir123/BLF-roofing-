@@ -5,6 +5,7 @@ import React from 'react'
 import WhyChooseUs from '../components/home/WhyChooseUs'
 import RecentWork from '../components/home/RecentWork'
 import CallToAction from '../components/CallToAction'
+import Footer from '@/components/Footer'
 
 const page = () => {
   return (
@@ -15,6 +16,7 @@ const page = () => {
       <WhyChooseUs/>
       <RecentWork/>
       <CallToAction/>
+      <Footer/>
     </>
     
   )

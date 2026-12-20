@@ -4,7 +4,7 @@
 import React from "react";
 import { TextAnimate } from "@/components/ui/text-animate";
 import Images from "../../public/images/exports.js";
-
+import ProgressiveImage from "../ui/ProgressiveImage.jsx";
 const Hero = () => {
   return (
     <div className="flex h-full w-full flex-row max-md:flex-col">
@@ -12,30 +12,30 @@ const Hero = () => {
       <div className="flex h-full w-1/2 flex-col items-center justify-center gap-4 bg-primary px-3 py-6 sm:px-6 lg:px-8 xl:px-10 max-md:w-full">
         <div className="flex flex-col gap-2 self-start">
           <h1 className="text-4xl font-bold text-white md:text-5xl">
-            <TextAnimate animation="slideLeft" by="character">
+            <TextAnimate animation="slideLeft" once by="word">
               Trusted Roofing
             </TextAnimate>
           </h1>
 
           <h1 className="text-4xl font-bold text-white md:text-5xl">
-            <TextAnimate animation="slideLeft" by="character">
+            <TextAnimate animation="slideLeft" once by="word">
               Specialists Across
             </TextAnimate>
           </h1>
 
           <h1 className="text-4xl font-bold text-secondary md:text-5xl">
-            <TextAnimate animation="slideLeft" by="character">
+            <TextAnimate animation="slideLeft" once by="word">
               Lincolnshire
             </TextAnimate>
           </h1>
         </div>
 
         <div className="self-start">
-          <p className="text-md italic font-normal text-white">
-            <TextAnimate animation="slideLeft" by="character">
+          
+            <TextAnimate  className="text-md italic font-normal text-white" animation="slideLeft" once by="word">
               All aspects of roofing undertaken
             </TextAnimate>
-          </p>
+          
         </div>
 
         {/* Buttons - No Animation */}
@@ -56,28 +56,37 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Hero Image */}
-      <div
-        style={{
-          backgroundImage: `url("${Images.heroImage.src}")`,
-        }}
-        className="relative flex h-auto w-1/2 bg-cover bg-center max-md:min-h-[300px] max-md:w-full max-sm:min-h-[250px]"
-      >
-        {/* Experience Badge */}
-        <div className="absolute bottom-5 right-5 flex h-34 w-34 shrink-0 flex-col items-center justify-center rounded-full border-[5px] border-secondary bg-primary text-center text-white sm:h-36 sm:w-36">
-          <span className="text-sm font-bold tracking-wide">OVER</span>
+   
+{/* Hero Image */}
+<div
+  className="relative flex h-auto w-1/2 overflow-hidden bg-cover bg-center max-md:min-h-[300px] max-md:w-full max-sm:min-h-[250px]"
+>
+  {/* Progressive Background Image */}
+  <div className="absolute inset-0">
+    <ProgressiveImage
+      src={Images.heroImage.src}
+      alt="BLS Roofing Specialist"
+      priority
+      className="object-cover object-center"
+    />
+  </div>
 
-          <span className="text-5xl font-extrabold leading-none text-secondary">
-            30
-          </span>
+  {/* Experience Badge */}
+  <div className="absolute bottom-5 right-5 z-10 flex h-34 w-34 shrink-0 flex-col items-center justify-center rounded-full border-[5px] border-secondary bg-primary text-center text-white sm:h-36 sm:w-36">
+    <span className="text-sm font-bold tracking-wide">OVER</span>
 
-          <span className="mt-1 text-xs font-bold leading-tight">
-            YEARS
-            <br />
-            EXPERIENCE
-          </span>
-        </div>
-      </div>
+    <span className="text-5xl font-extrabold leading-none text-secondary">
+      30
+    </span>
+
+    <span className="mt-1 text-xs font-bold leading-tight">
+      YEARS
+      <br />
+      EXPERIENCE
+    </span>
+  </div>
+</div>
+
     </div>
   );
 };

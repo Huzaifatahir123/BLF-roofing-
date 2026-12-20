@@ -18,13 +18,13 @@ export default function Footer() {
         {/* Tagline */}
         <div className="flex flex-col">
           <h2 className="text-2xl font-extrabold leading-tight sm:text-3xl">
-            <TextAnimate animation="slideLeft" by="character">
+            <TextAnimate animation="slideLeft" once by="word">
               Built to Protect.
             </TextAnimate>
           </h2>
 
           <h2 className="text-2xl font-extrabold leading-tight text-secondary sm:text-3xl">
-            <TextAnimate animation="slideLeft" by="character">
+            <TextAnimate animation="slideLeft" once by="word">
               Built to Last.
             </TextAnimate>
           </h2>
@@ -38,7 +38,7 @@ export default function Footer() {
               href={phone.href}
               className="text-xl font-extrabold leading-tight hover:underline sm:text-2xl"
             >
-              <TextAnimate animation="slideLeft" by="character">
+              <TextAnimate animation="slideLeft" once by="word">
                 {phone.label}
               </TextAnimate>
             </a>
@@ -47,15 +47,15 @@ export default function Footer() {
 
         {/* Footer Links */}
         <div className="flex flex-col border-l-2 border-secondary pl-6 max-md:border-l-0 max-md:border-t-2 max-md:pl-0 max-md:pt-4">
-          <p className="font-bold">
-            <TextAnimate animation="slideLeft" by="character">
-              24-hour emergency service
+          
+            <TextAnimate animation="slideLeft" className="font-bold text-secondary" once by="word">
+               24-hour emergency service
             </TextAnimate>
-          </p>
+          
 
           <nav className="mt-1 flex flex-wrap gap-2 text-sm text-gray-200">
             <Link href="/" className="hover:text-secondary">
-              <TextAnimate animation="slideLeft" by="character">
+              <TextAnimate animation="slideLeft" once by="word">
                 Home
               </TextAnimate>
             </Link>
@@ -63,7 +63,7 @@ export default function Footer() {
             <span>·</span>
 
             <Link href="/services" className="hover:text-secondary">
-              <TextAnimate animation="slideLeft" by="character">
+              <TextAnimate animation="slideLeft" once by="word">
                 Services
               </TextAnimate>
             </Link>
@@ -71,7 +71,7 @@ export default function Footer() {
             <span>·</span>
 
             <Link href="/contact" className="hover:text-secondary">
-              <TextAnimate animation="slideLeft" by="character">
+              <TextAnimate animation="slideLeft" once by="word">
                 Contact
               </TextAnimate>
             </Link>
@@ -81,7 +81,7 @@ export default function Footer() {
             href="/"
             className="mt-1 text-sm text-gray-200 hover:text-secondary"
           >
-            <TextAnimate animation="slideLeft" by="character">
+            <TextAnimate animation="slideLeft" once by="word">
               Privacy
             </TextAnimate>
           </Link>

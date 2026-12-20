@@ -13,16 +13,16 @@ export default function CallToAction() {
         {/* Text */}
         <div className="flex flex-col gap-1">
           <h2 className="text-3xl font-extrabold text-white max-lg:text-2xl max-sm:text-xl">
-            <TextAnimate animation="slideLeft" by="character">
+            <TextAnimate animation="slideLeft" once by="word">
               Need a roofing specialist?
             </TextAnimate>
           </h2>
 
-          <p className="text-base text-gray-200 max-sm:text-sm">
-            <TextAnimate animation="slideLeft" by="character">
+          
+            <TextAnimate  className="text-base text-gray-200 max-sm:text-sm" animation="slideLeft" once by="word">
               Contact our team for a free, no-obligation quotation.
             </TextAnimate>
-          </p>
+          
         </div>
 
         {/* Button - No Animation */}

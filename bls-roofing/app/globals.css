@@ -18,3 +18,61 @@ body {
 }
 
 
+/* Sleek Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c2942;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a6ce39;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8fb52c;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a6ce39 #0c2942;
+}
+@keyframes loading {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+@keyframes image-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-image-shimmer {
+  background: linear-gradient(
+    90deg,
+    #e5e7eb 25%,
+    #f8fafc 50%,
+    #e5e7eb 75%
+  );
+  background-size: 200% 100%;
+  animation: image-shimmer 1.5s infinite linear;
+}
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}

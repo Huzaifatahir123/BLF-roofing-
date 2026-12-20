@@ -1,8 +1,9 @@
+import ComingSoon from '@/components/ui/ComingSoon'
 import React from 'react'
 
 const aboutUs = () => {
   return (
-    <div>aboutUs</div>
+    <div><ComingSoon/></div>
   )
 }
 

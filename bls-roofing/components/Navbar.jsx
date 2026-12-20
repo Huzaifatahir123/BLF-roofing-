@@ -38,8 +38,8 @@ export default function Navbar() {
                   className="absolute inset-0 bg-secondary"
                   transition={{
                     type: "spring",
-                    stiffness: 380,
-                    damping: 32,
+                    stiffness: 200,
+                    damping: 22,
                   }}
                 />
               )}

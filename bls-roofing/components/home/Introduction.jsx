@@ -8,7 +8,7 @@ const Introduction = () => {
       {/* Heading */}
       <div className="w-[35%] shrink-0 max-md:w-full">
         <h2 className="text-3xl font-extrabold leading-tight text-[#0d2e4f] max-lg:text-2xl max-sm:text-xl">
-          <TextAnimate animation="slideLeft" by="character">
+          <TextAnimate animation="slideLeft" once by="word">
             Welcome to BLS Roofing Specialist Ltd
           </TextAnimate>
         </h2>

@@ -1,8 +1,9 @@
+import ComingSoon from '@/components/ui/ComingSoon'
 import React from 'react'
 
 const Work = () => {
   return (
-    <div>Work</div>
+    <div><ComingSoon/></div>
   )
 }
 
