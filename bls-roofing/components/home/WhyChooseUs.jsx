@@ -35,7 +35,7 @@ export default function WhyChooseUs() {
         {/* Main Heading */}
         <div className="flex w-[18%] shrink-0 items-center border-r border-[#c6ceb2] pr-4 max-md:w-full max-md:border-r-0 max-md:border-b max-md:pb-4">
           <h2 className="text-3xl font-extrabold leading-tight text-[#0d2e4f] max-lg:text-2xl max-sm:text-xl">
-            <TextAnimate animation="slideLeft" by="character">
+            <TextAnimate animation="slideLeft" once by="word">
               Why Choose BLS?
             </TextAnimate>
           </h2>

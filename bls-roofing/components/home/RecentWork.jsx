@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { TextAnimate } from "@/components/ui/text-animate";
+import ProgressiveImage from "../ui/ProgressiveImage";
 
 const projects = [
   {
@@ -33,7 +34,7 @@ export default function RecentWork() {
       {/* Heading */}
       <div className="mb-3 flex items-center gap-5">
         <h2 className="shrink-0 text-3xl font-extrabold text-[#0d2e4f] max-lg:text-2xl max-sm:text-xl">
-          <TextAnimate animation="slideLeft" by="character">
+          <TextAnimate animation="slideLeft" once by="word">
             Our Recent Work
           </TextAnimate>
         </h2>
@@ -48,12 +49,10 @@ export default function RecentWork() {
             key={index}
             className="h-32 overflow-hidden sm:h-36 lg:h-32"
           >
-            <motion.img
+            <ProgressiveImage
               src={project.image}
               alt={project.alt}
               loading="lazy"
-              whileHover={{ scale: 1.07 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
               className="h-full w-full object-cover"
             />
           </div>

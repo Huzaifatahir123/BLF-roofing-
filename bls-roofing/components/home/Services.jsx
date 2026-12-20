@@ -5,7 +5,7 @@ import React from "react";
 import { motion } from "motion/react";
 import { TextAnimate } from "@/components/ui/text-animate";
 import Images from "../../public/images/exports";
-
+import ProgressiveImage from "../ui/ProgressiveImage";
 const services = [
   {
     title: "Roof Repairs",
@@ -56,7 +56,7 @@ const Services = () => {
       {/* Section Heading */}
       <div className="mb-4 flex items-center gap-5">
         <h2 className="shrink-0 text-3xl font-extrabold text-[#0d2e4f] max-sm:text-2xl">
-          <TextAnimate animation="slideLeft" by="character">
+          <TextAnimate animation="slideLeft" once by="word">
             Our Roofing Services
           </TextAnimate>
         </h2>
@@ -83,15 +83,17 @@ const Services = () => {
             </div>
 
             {/* Image */}
-            <div className="w-[34%] shrink-0 overflow-hidden">
-              <motion.img
+            <div className="w-[34%]  shrink-0 overflow-hidden">
+
+              <ProgressiveImage
                 src={service.image}
                 alt={service.title}
                 loading="lazy"
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
+                
                 className="h-full w-full object-cover"
-              />
+              /> 
             </div>
           </div>
         ))}
