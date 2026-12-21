@@ -36,7 +36,7 @@ const services = [
   {
     title: "Fascias, Soffits & Guttering",
     description: "Installation, repairs and cleaning.",
-    image: Images.guttering.src,
+    image: Images.faciasSofits.src,
   },
   {
     title: "Chimney & Ridge Work",
@@ -98,6 +98,7 @@ const Services = () => {
                 src={service.image}
                 alt={service.title}
                 loading="lazy"
+                
                 whileHover={{ scale: 1.08 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
                 className="h-full w-full object-cover"

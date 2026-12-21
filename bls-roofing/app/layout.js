@@ -4,10 +4,12 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import NextTopLoader from "nextjs-toploader";
 import PageTransition from "@/components/ui/PageTransition";
+import Images from "@/public/images/exports";
 export const metadata = {
   title: "BLS Roofing Specialist Ltd",
   description: "Professional roofing specialists in Lincolnshire."
 };
+
 
 export default function RootLayout({ children }) {
   return (

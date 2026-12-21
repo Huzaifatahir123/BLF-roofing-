@@ -21,8 +21,7 @@ const Introduction = () => {
       <div className="flex-1">
         <p className="text-base leading-relaxed text-gray-700 max-sm:text-sm">
           A family-run roofing business with over 30 years of experience.
-          From small repairs and maintenance to complete new roofs and
-          replacements, we pride ourselves on attention to detail,
+          From small repairs and maintenance to complete new roofs , we pride ourselves on attention to detail,
           reliability and quality workmanship. Every job is personally
           managed or supervised by the owner.
         </p>

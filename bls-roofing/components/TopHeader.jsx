@@ -33,20 +33,21 @@ function LogoFallback() {
         {["B", "L", "S"].map((letter) => (
           <span
             key={letter}
-            className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-primary text-2xl font-extrabold sm:h-14 sm:w-14 sm:text-3xl"
+            className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary text-2xl font-extrabold sm:h-14 sm:w-14 sm:text-3xl"
           >
             {letter}
           </span>
         ))}
       </div>
 
-      <span className="border-b-2 border-secondary pb-0.5 text-sm font-extrabold tracking-wide sm:text-base">
+      <span className=" pb-0.5 text-sm font-extrabold tracking-wide sm:text-base">
         ROOFING SPECIALIST LTD
       </span>
 
-      <span className="text-[11px] italic sm:text-xs">
+    { /*<span className="text-[11px] italic sm:text-xs">
         All Aspects of Roofing Undertaken
-      </span>
+      </span> */} 
+   
     </div>
   );
 }
@@ -72,28 +73,33 @@ export default function Header({
         <motion.a
           href={homeHref}
           aria-label="BLS Roofing Specialist Ltd home"
-          className="flex items-center gap-3"
+          className="flex flex-col items-center gap-1"
           initial={{ opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
         >
           {logoSrc ? (
-            <img src={logoSrc} alt={logoAlt} className="h-16 w-auto" />
+            <img src={logoSrc} alt={logoAlt} className="w-26  object-cover" />
           ) : (
             <>
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-primary text-lg font-extrabold text-primary">
-                BLS
-              </div>
+               <div className="flex items-center gap-1.5" aria-hidden="true">
+        {["B", "L", "S"].map((letter) => (
+          <span
+            key={letter}
+            className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary text-2xl font-extrabold sm:h-14 sm:w-14 sm:text-3xl"
+          >
+            {letter}
+          </span>
+        ))}
+      </div>
 
               <div className="flex flex-col">
-                <span className="text-sm font-extrabold leading-tight text-primary">
+                <span className="text-[10px] font-extrabold leading-tight text-primary">
                   ROOFING
-                  <br />
+                  
                   SPECIALIST LTD
                 </span>
-                <span className="text-[10px] italic text-primary">
-                  All Aspects of Roofing Undertaken
-                </span>
+                
               </div>
             </>
           )}

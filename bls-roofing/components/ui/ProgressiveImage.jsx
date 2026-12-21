@@ -9,13 +9,13 @@ export default function ProgressiveImage({
   alt,
   className = "",
   priority = false,
-  
+  sizes = "100vw",
 }) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
 
   return (
-    <div className="relative inline-block h-full w-full overflow-hidden bg-gray-200">
+    <div className="relative h-full w-full overflow-hidden bg-gray-200">
       {!loaded && !error && (
         <div className="absolute inset-0 animate-image-shimmer" />
       )}
@@ -25,9 +25,8 @@ export default function ProgressiveImage({
           src={src}
           alt={alt}
           fill
-          
+          sizes={sizes}
           priority={priority}
-          loading={priority ? "eager" : "lazy"}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           className={`${className} transition-opacity duration-500 ${
