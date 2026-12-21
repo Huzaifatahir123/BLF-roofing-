@@ -11,7 +11,12 @@ import Logo from "./Logo.jpeg"
 import faciasSofits from "./facias&sofits.webp"
 import leadWork from "./leadWork.webp"
 import Van from "./Van.jpeg"
+import before from "./before.jpeg"
+import after from "./after.jpeg"
+
  const Images = {
+     before,
+     after,
     Van,
     heroImage,
     roofRepair,
