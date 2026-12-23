@@ -8,7 +8,7 @@ import { TextAnimate } from "../ui/text-animate";
 
 export default function FamilyBusiness() {
   return (
-    <section className="w-full px-6 py-6 lg:px-8 xl:px-10">
+    <section className="w-full px-3 sm:px-6 py-6 lg:px-8 xl:px-10">
       <div className="flex w-full flex-col gap-2 items-stretch md:flex-row">
 
         {/* Left Content */}

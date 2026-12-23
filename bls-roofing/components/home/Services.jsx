@@ -52,7 +52,7 @@ const services = [
 
 const Services = () => {
   return (
-    <section className="w-full bg-white px-5 py-6 sm:px-8 lg:px-12">
+    <section className="w-full bg-white  px-3 sm:px-6  py-6 lg:px-8 xl:px-10">
       {/* Section Heading */}
       <div className="mb-4 flex items-center gap-5">
         <h2 className="shrink-0 text-3xl font-extrabold text-[#0d2e4f] max-sm:text-2xl">

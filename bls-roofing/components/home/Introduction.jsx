@@ -3,7 +3,7 @@ import { TextAnimate } from "@/components/ui/text-animate";
 
 const Introduction = () => {
   return (
-    <section className="flex w-full items-center gap-6 px-6 py-12 max-md:flex-col max-md:items-start max-md:gap-4 sm:px-8 lg:px-12">
+    <section className="flex w-full items-center gap-6 px-3 sm:px-6 py-12 max-md:flex-col max-md:items-start max-md:gap-4 lg:px-8 xl:px-10">
 
       {/* Heading */}
       <div className="w-[35%] shrink-0 max-md:w-full">

@@ -7,7 +7,7 @@ import Images from "@/public/images/exports";
 
 export default function LocalRoofingSpecialists() {
   return (
-    <section className="w-full bg-[#eef3e7] px-6 py-5 lg:px-8 xl:px-10">
+    <section className="w-full bg-[#eef3e7] sm:px-6 px-3 py-5 lg:px-8 xl:px-10">
       <div className="flex w-full flex-col items-stretch gap-4 md:flex-row">
 
         {/* Left Content */}

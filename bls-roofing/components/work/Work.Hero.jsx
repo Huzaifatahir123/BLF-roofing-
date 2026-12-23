@@ -45,6 +45,7 @@ const Hero = () => {
             src={Images.leadWork.src}
             alt="BLS Roofing Specialist"
             priority
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover object-center"
           />
         </div>

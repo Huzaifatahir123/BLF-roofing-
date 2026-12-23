@@ -28,7 +28,7 @@ const benefits = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="w-full bg-[#eff3e4] px-5 py-5 sm:px-8 lg:px-12">
+    <section className="w-full bg-[#eff3e4] px-3 py-5 sm:px-6 lg:px-8 xl:px-10">
 
       <div className="flex w-full items-center max-md:flex-col max-md:items-start">
 

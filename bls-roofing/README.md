@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BLS Roofing Specialist Ltd
+
+## Overview
+A Local  Roofing business website aim to get more clients and sales working in lincoshire Uk.
+
+## Features
+- Responsive design
+- Roofing services showcase
+- Project gallery
+- Contact and enquiry form
+- Image upload and preview
+- Page navigation and animations
+
+## Tech Stack
+- Next.js
+- React
+- JavaScript
+- Tailwind CSS
+- Motion
+- Forminit
+
+
+
+## Project Structure
+bls-roofing/
+│
+├── app/
+│   ├── page.js              # Home (/)
+│   ├── about/
+│   │   └── page.js           # About (/about)
+│   ├── contact/
+│   │   └── page.js           # Contact (/contact)
+│   ├── services/
+│   │   └── page.js           # Services (/services)
+│   └── work/
+│       └── page.js           # Work (/work)
+│
+└── components/
+    ├── Shared Components     # Components used across multiple pages
+    │
+    ├── about/
+    │   └── ...               # About page components
+    │
+    ├── contact/
+    │   └── ...               # Contact page components
+    │
+    ├── services/
+    │   └── ...               # Services page components
+    │
+    └── work/
+        └── ...               # Work page components
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js
+- npm
 
-```bash
+### Installation
+1. Clone the repository.
+2. Navigate to the project directory.
+3. Install dependencies.
+
+
+## Environment Variables
+No enviroment Variables are used . we have forminit Id which directly integrated in ContactForm.jsx
+
+## Running the Project
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Development
+npm run dev
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Production Build
+npm run build
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Start Production Server
+npm run start
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
+Explain deployment on Netlify.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+Specify project ownership and usage permissions.

@@ -49,6 +49,7 @@ const Hero = () => {
     <ProgressiveImage
       src={Images.heroImage.src}
       alt="BLS Roofing Specialist"
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
       priority
       className="object-cover object-center"
     />

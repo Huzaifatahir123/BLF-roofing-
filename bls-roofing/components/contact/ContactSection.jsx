@@ -6,7 +6,7 @@ import ContactForm from "./ContactForm";
 
 export default function ContactSection() {
   return (
-    <section className="w-full bg-white px-6 py-8 lg:px-8 xl:px-10">
+    <section className="w-full bg-white sm:px-6 px-3 py-8 lg:px-8 xl:px-10">
       {/* Main Heading */}
       <div className="mb-4 flex items-center gap-4">
         <TextAnimate

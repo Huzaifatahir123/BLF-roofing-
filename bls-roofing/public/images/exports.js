@@ -7,7 +7,7 @@ import slatingTiling from "./slating&tiling.jpeg"
 import chimmny from "./chimmny.jpeg"
 import stormDamage from "./stormDamage.jpeg"
 import tilesRoofingWork from "./tilesRoofingWork.jpeg"
-import Logo from "./Logo.jpeg"
+
 import faciasSofits from "./facias&sofits.webp"
 import leadWork from "./leadWork.webp"
 import Van from "./Van.jpeg"
@@ -28,7 +28,6 @@ import after from "./after.jpeg"
     chimmny,
     stormDamage,
     tilesRoofingWork,
-    Logo,
     faciasSofits
  }
  export default Images

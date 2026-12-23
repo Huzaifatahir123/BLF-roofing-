@@ -56,7 +56,7 @@ const services = [
 
 export default function RoofingServicesOverview() {
   return (
-    <section className="w-full bg-white px-6 py-8 lg:px-8 xl:px-10">
+    <section className="w-full bg-white px-3 sm:px-6 py-8 lg:px-8 xl:px-10">
 
       {/* Heading */}
       <div className="mb-4 flex items-center gap-4">
