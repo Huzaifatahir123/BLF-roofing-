@@ -11,7 +11,7 @@ const Services = () => {
       <Hero/>
       <RoofingServicesOverview/>
       <EmergencyRoofingCTA/>
-      <CallToAction/>
+      <CallToAction heading="Need a roofing specialist?" paragraph="Contact us for a free, no-obligation quotation."/>
       <Footer/>
     </div>
   )

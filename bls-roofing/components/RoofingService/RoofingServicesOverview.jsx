@@ -64,7 +64,7 @@ export default function RoofingServicesOverview() {
           All aspects of roofing undertaken
         </h2>
 
-        <div className="h-px flex-1 bg-secondary" />
+        <div className="h-0.5 flex-1 bg-secondary" />
       </div>
 
       {/* Services Grid */}

@@ -46,14 +46,14 @@ export default function FamilyBusiness() {
   whileInView={{ opacity: 1, x: 0 }}
   viewport={{ once: true, amount: 0.3 }}
   transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-  className="relative min-h-[280px] w-full overflow-hidden rounded-lg border border-gray-400 p-2 md:w-1/2"
+  className="relative min-h-[280px] w-full h-[144px] overflow-hidden rounded-lg border border-gray-400 p-2 md:w-1/2"
 >
   <ProgressiveImage
     src={Images.Van.src}
     alt="BLS Specialist LTD Van"
     priority
-    sizes="(max-width: 768px) 100vw, 50vw"
-    className="object-cover"
+    sizes="(max-width:768px) 100vw,50vw"
+    className="object-cover w-full h-full"
   />
 </motion.div>
 

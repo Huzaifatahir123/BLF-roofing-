@@ -13,7 +13,7 @@ const Work = () => {
       <ProjectGallery/>
       <BeforeAfter/>
       <CustomerFeedback/>
-      <CallToAction/>
+      <CallToAction heading="Planning your own roofing project?" paragraph="Get in touch for a free, no-obligation quotation."/>
       <Footer/>
     </div>
   )

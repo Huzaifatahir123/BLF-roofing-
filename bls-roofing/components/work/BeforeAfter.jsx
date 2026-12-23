@@ -17,7 +17,7 @@ export default function BeforeAfter({
           Before & After
         </h2>
 
-        <div className="h-px flex-1 bg-secondary" />
+        <div className="h-0.5 flex-1 bg-secondary" />
       </div>
 
       {/* Before and After Images */}

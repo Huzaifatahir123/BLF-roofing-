@@ -29,7 +29,7 @@ export default function ProgressiveImage({
           priority={priority}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
-          className={`${className} transition-opacity duration-500 ${
+          className={`${className}  hover:scale-110 duration-500 transition-all ease-in-out  ${
             loaded ? "opacity-100" : "opacity-0"
           }`}
         />

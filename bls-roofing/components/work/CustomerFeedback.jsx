@@ -12,7 +12,7 @@ export default function CustomerFeedback() {
           Customer Feedback
         </h2>
 
-        <div className="h-px flex-1 bg-secondary" />
+        <div className="h-0.5 flex-1 bg-secondary" />
       </div>
 
       {/* Feedback Placeholder */}

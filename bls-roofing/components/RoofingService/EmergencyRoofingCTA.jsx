@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 
 export default function EmergencyRoofingCTA() {
   return (
-    <section className="w-full bg-[#eef3e7] px-6 py-3 lg:px-8 xl:px-10">
+    <section className="w-full bg-[#eef3e7] px-3 py-6 sm:px-6 lg:px-8 xl:px-10">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -27,7 +27,7 @@ export default function EmergencyRoofingCTA() {
         {/* Call Button */}
         <a
           href="tel:07555624377"
-          className="inline-flex min-w-[130px] items-center justify-center rounded-full bg-primary px-6 py-2 text-xs font-bold text-white transition-colors duration-300 hover:bg-secondary hover:text-primary"
+          className="inline-flex min-w-[130px] items-center justify-center rounded-full bg-primary px-10 py-2 text-md font-bold text-white transition-colors duration-300 hover:bg-secondary hover:text-primary"
         >
           07555 624 377
         </a>

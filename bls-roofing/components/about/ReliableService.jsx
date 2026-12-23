@@ -33,7 +33,7 @@ export default function ReliableService() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative min-h-[220px] w-full overflow-hidden md:w-1/2"
+          className="relative min-h-[220px] h-[144px] w-full overflow-hidden md:w-1/2"
         >
           <ProgressiveImage
             src={Images.tilesRoofingWork.src}

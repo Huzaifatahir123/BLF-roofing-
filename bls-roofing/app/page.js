@@ -15,7 +15,7 @@ const page = () => {
       <Services/>
       <WhyChooseUs/>
       <RecentWork/>
-      <CallToAction/>
+      <CallToAction heading="Need a roofing specialist?" paragraph="Contact our team for a free, no-obligation quotation."/>
       <Footer/>
     </>
     

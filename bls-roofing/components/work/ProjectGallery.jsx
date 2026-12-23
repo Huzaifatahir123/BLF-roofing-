@@ -48,7 +48,7 @@ export default function ProjectGallery() {
           Project Gallery
         </h2>
 
-        <div className="h-px flex-1 bg-secondary" />
+        <div className="h-0.5 flex-1 bg-secondary" />
       </div>
 
       <p className="mb-5 text-xs leading-relaxed text-gray-600 md:text-sm">

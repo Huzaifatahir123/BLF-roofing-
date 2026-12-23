@@ -17,7 +17,8 @@ const aboutUs = () => {
     <WhyChooseUs/>
     <WhoWeWorkWith/>
     <ReliableService/>
-    <CallToAction/>
+    <CallToAction heading="Let’s discuss your roofing project" paragraph="ject
+Small repairs and large projects are equally welcome"/>
     <Footer/>
     </div>
   )
