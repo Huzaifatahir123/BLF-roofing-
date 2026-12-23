@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 
 export default function CustomerFeedback() {
   return (
-    <section className="w-full bg-white px-3 sm-px-6 py-5 lg:px-8 xl:px-10">
+    <section className="w-full hidden bg-white px-3 sm-px-6 py-5 lg:px-8 xl:px-10">
       {/* Heading */}
       <div className="mb-3 flex items-center gap-4">
         <h2 className="shrink-0 text-xl font-extrabold text-primary md:text-2xl">

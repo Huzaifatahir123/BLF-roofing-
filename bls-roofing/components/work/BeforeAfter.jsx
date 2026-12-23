@@ -63,7 +63,7 @@ export default function BeforeAfter({
 
       {/* Project Information */}
       <p className="mt-2 text-xs leading-relaxed text-gray-700">
-        {location}
+    
       </p>
     </section>
   );

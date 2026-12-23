@@ -2,12 +2,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Forminit } from "forminit";
 
-const forminit = new Forminit();
-
-const FORM_ID = "";
-const MAX_UPLOAD_SIZE = 25 * 1024 * 1024;
+const BASIN_ENDPOINT = "https://usebasin.com/f/5daad2be9ce2";
+const MAX_UPLOAD_SIZE = 7 * 1024 * 1024;
 
 export default function ContactForm() {
   const formRef = useRef(null);
@@ -15,8 +12,6 @@ export default function ContactForm() {
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-
-
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -27,17 +22,16 @@ export default function ContactForm() {
     setSuccessMessage("");
 
     const form = formRef.current;
+
     // Validate required fields and input types
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
-      
     }
 
-
-
     // Validate uploaded photos
-    const files = form.elements.photos.files;
+    const fileInput = form.querySelector('input[type="file"]');
+    const files = fileInput.files;
 
     let totalSize = 0;
 
@@ -51,36 +45,45 @@ export default function ContactForm() {
     }
 
     if (totalSize > MAX_UPLOAD_SIZE) {
-      setErrorMessage("Your photos exceed the 25 MB total upload limit.");
-      return;
-    }
-
-    if (!FORM_ID) {
-      console.log("form configuration is null");
-      setErrorMessage("An error occurred. Please try again later.");
+      setErrorMessage("Your photos exceed the 7 MB total upload limit.");
       return;
     }
 
     try {
       setStatus("loading");
 
-      
+      const formData = new FormData(form);
 
-      const { data, error } = await forminit.submit(
-        FORM_ID,
-        formData
-      );
+      const response = await fetch(BASIN_ENDPOINT, {
+        method: "POST",
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
+      });
 
-      if (error) {
+      const responseText = await response.text();
+
+      let result = {};
+
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        result = {};
+      }
+
+      if (!response.ok || result.success === false || result.error) {
         setStatus("error");
         setErrorMessage(
-          error.message || "Something went wrong. Please try again."
+          result.error ||
+            result.message ||
+            "Something went wrong. Please try again."
         );
         return;
       }
 
       setStatus("success");
-      setSuccessMessage("Your enquiry has been sent successfully!");
+      setSuccessMessage("Your enquiry has been sent successfully!. We will respond you shortly.");
       form.reset();
 
     } catch (error) {
@@ -99,6 +102,10 @@ export default function ContactForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
+      action={BASIN_ENDPOINT}
+      method="POST"
+      encType="multipart/form-data"
+      acceptCharset="UTF-8"
       className="flex flex-col gap-3"
     >
       {/* Name and Telephone */}
@@ -109,7 +116,7 @@ export default function ContactForm() {
           </label>
           <input
             type="text"
-            name="fi-sender-fullName"
+            name="fullName"
             placeholder="Your name"
             required
             minLength={2}
@@ -123,13 +130,12 @@ export default function ContactForm() {
           </label>
           <input
             type="tel"
-            name="fi-sender-phone"
+            name="phone"
             placeholder="e.g. 07700 900123 or +44 7700 900123"
             required
             title="Enter a valid telephone number."
             className="h-9 w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 text-xs outline-none focus:border-secondary"
           />
-        
         </div>
       </div>
 
@@ -141,7 +147,7 @@ export default function ContactForm() {
           </label>
           <input
             type="email"
-            name="fi-sender-email"
+            name="email"
             placeholder="Your email address"
             required
             className="h-9 w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 text-xs outline-none focus:border-secondary"
@@ -154,7 +160,7 @@ export default function ContactForm() {
           </label>
           <input
             type="text"
-            name="fi-text-location"
+            name="location"
             placeholder="Your location"
             className="h-9 w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 text-xs outline-none focus:border-secondary"
           />
@@ -168,7 +174,7 @@ export default function ContactForm() {
         </label>
 
         <select
-          name="fi-select-roofingService"
+          name="roofingService"
           required
           defaultValue=""
           className="h-9 w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 text-xs text-gray-600 outline-none focus:border-secondary"
@@ -195,7 +201,7 @@ export default function ContactForm() {
         </label>
 
         <textarea
-          name="fi-text-projectDetails"
+          name="projectDetails"
           rows={3}
           placeholder="Please describe the work you need..."
           required
@@ -205,26 +211,24 @@ export default function ContactForm() {
       </div>
 
       {/* Photo Upload */}
-   <div className="flex flex-col gap-1">
-  <label className="text-xs font-bold text-primary">
-    Upload photos (optional)
-  </label>
+      <div className="flex flex-col gap-1">
+        <label className="text-xs font-bold text-primary">
+          Upload photos (optional)
+        </label>
 
-  <input
-    type="file"
-    name="fi-file-photos[]"
-    accept="image/*"
-    
-    multiple
-    className="w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 py-2 text-xs text-gray-600 file:mr-2 file:rounded file:border-0 file:bg-primary file:px-2 file:py-1 file:text-xs file:font-semibold file:text-white"
-  />
+        <input
+          type="file"
+          name="attachments[]"
+          accept="image/*"
+          multiple
+          className="w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 py-2 text-xs text-gray-600 file:mr-2 file:rounded file:border-0 file:bg-primary file:px-2 file:py-1 file:text-xs file:font-semibold file:text-white"
+        />
 
-  <p className="text-[10px] text-gray-500">
-    Maximum combined upload size: 25 MB.
-  </p>
+        <p className="text-[10px] text-gray-500">
+          Maximum combined upload size: 7 MB.
+        </p>
+      </div>
 
-
-</div>
       <p className="text-[10px] leading-relaxed text-gray-500">
         By submitting your enquiry, you agree to be contacted about
         your roofing requirements.
@@ -232,14 +236,20 @@ export default function ContactForm() {
 
       {/* Error Message */}
       {errorMessage && (
-        <p role="alert" className="rounded-sm bg-red-50 p-2 text-xs text-red-600">
+        <p
+          role="alert"
+          className="rounded-sm bg-red-50 p-2 text-xs text-red-600"
+        >
           {errorMessage}
         </p>
       )}
 
       {/* Success Message */}
       {successMessage && (
-        <p role="status" className="rounded-sm bg-green-50 p-2 text-xs text-green-700">
+        <p
+          role="status"
+          className="rounded-sm bg-green-50 p-2 text-xs text-green-700"
+        >
           {successMessage}
         </p>
       )}

@@ -9,32 +9,32 @@ const projects = [
   {
     title: "New roof installations",
     image: Images.roofRepair.src,
-    description: "Project details to be supplied.",
+    description: "",
   },
   {
     title: "Tiled roof replacements",
     image: Images.newRoof.src,
-    description: "Project details to be supplied.",
+    description: "",
   },
   {
     title: "Flat roofing projects",
     image: Images.flatRoofing.src,
-    description: "Project details to be supplied.",
+    description: "",
   },
   {
     title: "Pitched roof projects",
     image: Images.leadWork.src,
-    description: "Project details to be supplied.",
+    description: "",
   },
   {
     title: "Chimney and ridge work",
     image: Images.chimmny.src,
-    description: "Project details to be supplied.",
+    description: "",
   },
   {
     title: "Fascias and guttering",
     image: Images.faciasSofits.src,
-    description: "Project details to be supplied.",
+    description: "",
   },
 ];
 
