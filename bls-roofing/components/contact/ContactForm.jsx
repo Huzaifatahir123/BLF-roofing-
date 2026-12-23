@@ -3,7 +3,7 @@
 
 import { useRef, useState } from "react";
 
-const BASIN_ENDPOINT = "https://usebasin.com/f/5daad2be9ce2";
+const BASIN_ENDPOINT = "https://usebasin.com/f/f9c006039cbc";
 const MAX_UPLOAD_SIZE = 7 * 1024 * 1024;
 
 export default function ContactForm() {
