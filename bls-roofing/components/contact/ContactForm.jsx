@@ -116,7 +116,7 @@ export default function ContactForm() {
           </label>
           <input
             type="text"
-            name="fullName"
+            name="FullName"
             placeholder="Your name"
             required
             minLength={2}
@@ -130,7 +130,7 @@ export default function ContactForm() {
           </label>
           <input
             type="tel"
-            name="phone"
+            name="Phone"
             placeholder="e.g. 07700 900123 or +44 7700 900123"
             required
             title="Enter a valid telephone number."
@@ -147,7 +147,7 @@ export default function ContactForm() {
           </label>
           <input
             type="email"
-            name="email"
+            name="Email"
             placeholder="Your email address"
             required
             className="h-9 w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 text-xs outline-none focus:border-secondary"
@@ -160,7 +160,7 @@ export default function ContactForm() {
           </label>
           <input
             type="text"
-            name="location"
+            name="Location"
             placeholder="Your location"
             className="h-9 w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 text-xs outline-none focus:border-secondary"
           />
@@ -174,7 +174,7 @@ export default function ContactForm() {
         </label>
 
         <select
-          name="roofingService"
+          name="Roofing_Service"
           required
           defaultValue=""
           className="h-9 w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 text-xs text-gray-600 outline-none focus:border-secondary"
@@ -201,7 +201,7 @@ export default function ContactForm() {
         </label>
 
         <textarea
-          name="projectDetails"
+          name="Project_Details"
           rows={3}
           placeholder="Please describe the work you need..."
           required
@@ -218,7 +218,7 @@ export default function ContactForm() {
 
         <input
           type="file"
-          name="attachments[]"
+          name="Attachments[]"
           accept="image/*"
           multiple
           className="w-full rounded-sm border border-gray-300 bg-[#f8faf9] px-2 py-2 text-xs text-gray-600 file:mr-2 file:rounded file:border-0 file:bg-primary file:px-2 file:py-1 file:text-xs file:font-semibold file:text-white"
