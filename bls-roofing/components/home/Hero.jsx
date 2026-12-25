@@ -42,14 +42,14 @@ const Hero = () => {
         <div className="flex flex-wrap gap-2 self-start max-sm:w-full">
           <a
             href="/contact"
-            className="rounded-full bg-secondary text-[#0d2e4f] font-bold max-sm:text-sm max-[500px]:p-2 px-4 py-2 content-center"
+            className="rounded-full hover:underline bg-secondary text-[#0d2e4f] font-bold max-sm:text-sm max-[500px]:p-2 px-4 py-2 content-center"
           >
             Request a free Quote
           </a>
 
           <a
             href="tel:+447555624377"
-            className="rounded-full border-2 border-white px-4 py-2 max-sm:text-sm max-[500px]:p-2 text-white content-center"
+            className="rounded-full border-2 hover:underline border-white px-4 py-2 max-sm:text-sm max-[500px]:p-2 text-white content-center"
           >
             Call 07555 624 377
           </a>

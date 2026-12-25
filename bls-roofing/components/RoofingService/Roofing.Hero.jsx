@@ -55,7 +55,7 @@ const Hero = () => {
 
         <a
           href="/contact"
-          className="rounded-full bg-secondary text-[#0d2e4f] font-bold max-sm:text-sm max-[500px]:p-2 px-4 py-2 absolute bottom-5 right-5 z-10 content-center"
+          className="rounded-full hover:underline bg-secondary text-[#0d2e4f] font-bold max-sm:text-sm max-[500px]:p-2 px-4 py-2 absolute bottom-5 right-5 z-10 content-center"
         >
           Request a free Quote
         </a>

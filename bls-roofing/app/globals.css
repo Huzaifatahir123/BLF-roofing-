@@ -28,18 +28,18 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #a6ce39;
+  background: white
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8fb52c;
+  background: white;
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #a6ce39 #0c2942;
+  scrollbar-color: #eef3e7 #0c2942;
 }
 @keyframes loading {
   0% {

@@ -66,9 +66,9 @@ export default function RecentWork() {
           href="/work"
           className="text-sm font-bold text-[#718b24] hover:underline sm:text-base"
         >
-          Explore our project gallery
+          Explore our project gallery &gt;
         </Link>
-        <ArrowRight className="text-[#718b24]" />
+       
       </div>
 
     </section>

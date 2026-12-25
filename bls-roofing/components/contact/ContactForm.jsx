@@ -1,8 +1,9 @@
 
 "use client";
 
+import  {ArrowUpRightIcon} from "../animations/AnimatedIcon.tsx";
 import { useRef, useState } from "react";
-
+import { AArrowUpIcon, ArrowUp } from "lucide-react";
 const BASIN_ENDPOINT = "https://usebasin.com/f/f9c006039cbc";
 const MAX_UPLOAD_SIZE = 7 * 1024 * 1024;
 
@@ -258,9 +259,10 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-fit rounded-full bg-secondary px-8 py-2 text-sm font-bold text-primary transition-colors duration-300 hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-fit rounded-full  cursor-pointer bg-secondary px-8 py-2 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-white ease-linear  duration-75  disabled:cursor-not-allowed disabled:opacity-60 flex justify-center items-center gap-1"
       >
         {status === "loading" ? "Sending..." : "Send Enquiry"}
+        <ArrowUp size={28} className="hover:text-secondary  relative ease-in-out duration-300 transition-all  rotate-45"/>
       </button>
     </form>
   );
